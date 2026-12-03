@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanPage — Technical Support</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2663eb;
+      --accent-soft: #eff6ff;
+      --hero-bg: #131722;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f19;
+        --surface: #131722;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #3b82f6;
+        --accent-soft: rgba(38, 99, 235, 0.16);
+        --hero-bg: #131722;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .container {
+      max-width: 820px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #131722 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 22px;
+    }
+    .hero-card h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .hero-card p {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #2663eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      font-size: 19px;
+      margin-bottom: 16px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .faq-q {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="support.html">
+        <span class="brand-icon">✦</span>
+        <span>CleanPage</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="privacy.html" id="nav-privacy">Privacy Policy</a>
+        <div class="lang-group" role="tablist" aria-label="Language">
+          <button class="lang-btn active" data-set-lang="en">EN</button>
+          <button class="lang-btn" data-set-lang="zh-Hant">繁中</button>
+          <button class="lang-btn" data-set-lang="ja">日本語</button>
+          <button class="lang-btn" data-set-lang="ko">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ENGLISH -->
+    <section data-lang="en" class="active">
+      <div class="hero-card">
+        <h1>CleanPage Technical Support</h1>
+        <p>Need help cleaning a tricky PDF, restoring your Pro purchase, or sharing feedback? We typically respond within 24 hours.</p>
+        <a class="cta-btn" href="mailto:startfrom2026@163.com?subject=CleanPage%20Support">Email Support · startfrom2026@163.com</a>
+      </div>
+
+      <div class="card">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. How do I remove watermarks, red stamps, and shadows at the same time?</div>
+          <div class="faq-a">Switch the bottom toolbar to <strong>Pro</strong> mode in the editor. You can toggle multiple engines simultaneously (Watermarks + Red Ink + Blue Ink + Shadows), adjust the intensity slider, and tap <strong>Sync settings to all pages</strong> before exporting.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">2. How do I erase a corner logo or stubborn dark text?</div>
+          <div class="faq-a">Select <strong>Whiteout Pen</strong> on the bottom bar, adjust the brush size, and drag your finger directly over the mark on the page. Use <strong>Undo</strong> at any time to revert strokes.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. How do I restore my CleanPage Pro purchase on a new iPhone?</div>
+          <div class="faq-a">Tap the crown icon in the top-right corner of the home screen to open the Pro screen, then tap <strong>Restore Purchases</strong> at the bottom while signed in with the same Apple ID.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. Are my PDFs or exam papers uploaded to any server?</div>
+          <div class="faq-a">Never. CleanPage runs 100% locally on your iPhone and works completely offline, even in Airplane Mode.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADITIONAL CHINESE -->
+    <section data-lang="zh-Hant">
+      <div class="hero-card">
+        <h1>CleanPage 技術支援</h1>
+        <p>在清理複雜 PDF、恢復 Pro 買斷版權限或匯出高畫質檔案時遇到問題？歡迎隨時與我們聯繫，我們通常會在 24 小時內回覆。</p>
+        <a class="cta-btn" href="mailto:startfrom2026@163.com?subject=CleanPage%20Support">聯絡客服信箱 · startfrom2026@163.com</a>
+      </div>
+
+      <div class="card">
+        <h2>常見問題解答（FAQ）</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. 如何同時去除滿版浮水印、紅藍印章與拍照陰影？</div>
+          <div class="faq-a">在編輯頁面底部切換至<strong>「專業模式（Pro）」</strong>，即可自由多選疊加「一鍵去浮水印 + 一鍵去批註 + 一鍵去陰影」，微調清理強度後點擊「將目前疊加方案同步至全部頁面」，再按右上角匯出即可。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">2. 角落有深色 Logo 或個別黑字去不掉怎麼辦？</div>
+          <div class="faq-a">點擊底部工具列的<strong>「手動塗白筆」</strong>，調整合適的畫筆粗細後直接在畫面上滑動塗抹即可精準覆蓋，隨時支援「復原」上一步操作。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. 更換新 iPhone 或重新安裝後如何恢復 Pro 買斷版？</div>
+          <div class="faq-a">請確認手機已登入原購買時的 Apple ID，點擊首頁右上角皇冠圖示開啟升級頁面，點選底部的<strong>「恢復購買」</strong>即可免費重新啟用。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. 我的合約 PDF 或試卷照片會上傳到雲端伺服器嗎？</div>
+          <div class="faq-a">絕對不會。CleanPage 採用 100% 本機離線影像引擎，所有處理皆在您的 iPhone 內部完成，飛航模式下也能正常運作。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JAPANESE -->
+    <section data-lang="ja">
+      <div class="hero-card">
+        <h1>CleanPage テクニカルサポート</h1>
+        <p>PDFの透かし除去、Pro版の復元、書き出し方法についてご不明な点がありましたらお気軽にお問い合わせください。通常24時間以内に返信いたします。</p>
+        <a class="cta-btn" href="mailto:startfrom2026@163.com?subject=CleanPage%20Support">サポートへメール · startfrom2026@163.com</a>
+      </div>
+
+      <div class="card">
+        <h2>よくあるご質問（FAQ）</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. 透かし除去と赤青ペン消去・影補正を同時に適用するには？</div>
+          <div class="faq-a">編集画面の下部バーを<strong>「プロ（Pro）」</strong>モードに切り替えると、「透かし除去」「ペン・印除去」「影除去・補正」を複数同時に選択できます。強度を調整し、「現在の設定を全ページに適用」を押してから書き出してください。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">2. 四隅のロゴや濃い汚れを個別に消す方法は？</div>
+          <div class="faq-a">下部ツールバーの<strong>「白塗りペン」</strong>を選び、ペンサイズを調整して画面上を直接なぞることで部分消去できます。「戻す」ボタンでいつでもやり直せます。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. 機種変更や再インストール後に Pro 版を復元するには？</div>
+          <div class="faq-a">購入時と同じ Apple ID でサインインした状態で、ホーム画面右上の王冠アイコンをタップし、画面下部の<strong>「購入を復元」</strong>を押してください。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. 書類やテスト画像が外部サーバーに送信されることはありますか？</div>
+          <div class="faq-a">一切ありません。CleanPage は 100% 端末内処理を採用しており、機内モードでも完全に動作します。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOREAN -->
+    <section data-lang="ko">
+      <div class="hero-card">
+        <h1>CleanPage 기술 지원</h1>
+        <p>PDF 워터마크 제거, Pro 평생 소장 버전 복원 또는 내보내기 기능에 도움이 필요하시면 언제든 문의해 주세요. 보통 24시간 이내에 답변해 드립니다.</p>
+        <a class="cta-btn" href="mailto:startfrom2026@163.com?subject=CleanPage%20Support">이메일 문의 · startfrom2026@163.com</a>
+      </div>
+
+      <div class="card">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. 워터마크 제거, 빨강·파랑 잉크, 그림자 제거를 동시에 적용하려면 어떻게 하나요?</div>
+          <div class="faq-a">편집 화면 하단 도구 막대를 <strong>전문가 모드(Pro)</strong>로 전환하면 여러 정리 엔진을 동시에 선택해 조합할 수 있습니다. 강도를 조절한 뒤 '현재 조합을 전체 페이지에 적용'을 누르고 내보내기를 진행하세요.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">2. 모서리 로고나 진한 얼룩을 부분적으로 지우려면 어떻게 하나요?</div>
+          <div class="faq-a">하단 도구 막대에서 <strong>화이트 펜</strong>을 선택하고 브러시 크기를 조절한 뒤 화면을 직접 문질러 지울 수 있으며, 언제든 '실행 취소'로 되돌릴 수 있습니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. 기기 변경 또는 앱 재설치 후 Pro 구매 내역을 어떻게 복원하나요?</div>
+          <div class="faq-a">구매 시 사용한 동일한 Apple ID로 로그인한 상태에서 홈 화면 우측 상단의 왕관 아이콘을 누르고 하단의 <strong>구매 복원</strong>을 탭하세요.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. 내 PDF 문서나 시험지 사진이 외부 서버로 업로드되나요?</div>
+          <div class="faq-a">절대 업로드되지 않습니다. CleanPage는 100% 기기 내 오프라인 엔진으로 작동하며 비행기 모드에서도 완벽하게 사용할 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 CleanPage · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </main>
+
+  <script>
+    const navPrivacyLabels = {
+      en: "Privacy Policy",
+      "zh-Hant": "隱私權政策",
+      ja: "プライバシーポリシー",
+      ko: "개인정보 처리방침"
+    };
+    function setLang(lang) {
+      document.querySelectorAll("[data-lang]").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-lang") === lang);
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+      });
+      const navLink = document.getElementById("nav-privacy");
+      if (navLink && navPrivacyLabels[lang]) navLink.textContent = navPrivacyLabels[lang];
+      document.documentElement.lang = lang;
+    }
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.getAttribute("data-set-lang")));
+    });
+    const browserLang = (navigator.language || "").toLowerCase();
+    if (browserLang.startsWith("zh")) setLang("zh-Hant");
+    else if (browserLang.startsWith("ja")) setLang("ja");
+    else if (browserLang.startsWith("ko")) setLang("ko");
+  </script>
+</body>
+</html>
